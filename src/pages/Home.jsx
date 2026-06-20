@@ -1,24 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import SearchBar from "../components/SearchBar";
 import EmployeeCard from "../components/EmployeeCard";
 import FilterDropdown from "../components/FilterDropdown";
 import "../styles/Home.css";
+import employeesData from "../data/employees";
 
 function Home() {
-  const [employees, setEmployees] = useState([]);
-  const [loading, setLoading] = useState(true);
-
   const [search, setSearch] = useState("");
   const [city, setCity] = useState("");
 
-  useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users")
-      .then((response) => response.json())
-      .then((data) => {
-        setEmployees(data);
-        setLoading(false);
-      });
-  }, []);
+  const employees = employeesData;
+  const loading = false;
 
   const cities = [
     ...new Set(
@@ -72,6 +64,5 @@ function Home() {
     </div>
   );
 }
-
 
 export default Home;
